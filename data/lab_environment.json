@@ -1,0 +1,101 @@
+﻿{
+    "schema_version": "1.0",
+    "environment_name": "Falcon Strike-AI Synthetic AWS Lab",
+    "cloud_provider": "aws-simulated",
+    "account_id": "000000000000",
+    "region": "us-east-1",
+
+    "nodes": [
+        {
+            "id": "internet",
+            "type": "external",
+            "name": "Internet",
+            "exposure": "public",
+            "permissions": [],
+            "tags": {}
+        },
+        {
+            "id": "public-api",
+            "type": "endpoint",
+            "name": "Demo Public API",
+            "exposure": "public",
+            "permissions": [],
+            "tags": {
+                "environment": "synthetic"
+            }
+        },
+        {
+            "id": "app-instance",
+            "type": "compute",
+            "name": "Demo Application Server",
+            "exposure": "private",
+            "permissions": [],
+            "tags": {
+                "environment": "synthetic"
+            }
+        },
+        {
+            "id": "app-role",
+            "type": "iam_role",
+            "name": "DemoApplicationRole",
+            "permissions": [
+                "s3:ListBucket",
+                "s3:GetObject",
+                "sts:AssumeRole"
+            ],
+            "tags": {
+                "risk": "simulated-role-trust"
+            }
+        },
+        {
+            "id": "admin-role",
+            "type": "iam_role",
+            "name": "DemoAdminRole",
+            "permissions": [
+                "*"
+            ],
+            "tags": {
+                "risk": "simulated-wildcard-permission"
+            }
+        },
+        {
+            "id": "demo-bucket",
+            "type": "storage",
+            "name": "demo-sensitive-data-bucket",
+            "permissions": [],
+            "classification": "sensitive-demo",
+            "tags": {
+                "environment": "synthetic",
+                "public_access": "blocked"
+            }
+        }
+    ],
+
+    "edges": [
+        {
+            "source": "internet",
+            "target": "public-api",
+            "relation": "reaches"
+        },
+        {
+            "source": "public-api",
+            "target": "app-instance",
+            "relation": "routes_to"
+        },
+        {
+            "source": "app-instance",
+            "target": "app-role",
+            "relation": "uses_role"
+        },
+        {
+            "source": "app-role",
+            "target": "admin-role",
+            "relation": "can_assume"
+        },
+        {
+            "source": "admin-role",
+            "target": "demo-bucket",
+            "relation": "can_access"
+        }
+    ]
+}

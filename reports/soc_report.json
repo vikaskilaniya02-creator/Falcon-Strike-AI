@@ -1,0 +1,150 @@
+{
+    "report_id": "FS-52f308121799",
+    "generated_at": "2026-12-20T18:52:08.669354+00:00",
+    "environment": "Falcon Strike-AI Synthetic AWS Lab",
+    "source": "local_synthetic_lab",
+    "risk_score": 100,
+    "severity": "CRITICAL",
+    "total_events": 4,
+    "detected": 2,
+    "partial": 1,
+    "missed": 1,
+    "strict_coverage": 50.0,
+    "effective_coverage": 75.0,
+    "mttd_seconds": 3.23,
+    "mttd_definition": "Average simulated delay for DETECTED and PARTIAL events. MISSED events are excluded.",
+    "attack_path": [
+        "Internet",
+        "Demo Public API",
+        "Demo Application Server",
+        "DemoApplicationRole",
+        "DemoAdminRole",
+        "demo-sensitive-data-bucket"
+    ],
+    "risk_factors": [
+        "Public endpoint exposure (+25)",
+        "Wildcard permissions (+30)",
+        "Sensitive storage target (+25)",
+        "Role assumption relationship (+10)",
+        "External-to-storage path (+10)"
+    ],
+    "technique_coverage": [
+        {
+            "event_id": "FS-EVT-0001",
+            "run_id": "FS-52f308121799",
+            "technique_id": "T1526",
+            "technique_name": "Cloud Service Discovery",
+            "tactic": "Discovery",
+            "target_asset": "Demo Public API",
+            "status": "detected",
+            "detection_timestamp": "2026-12-20T18:52:08.591704+00:00",
+            "delay_seconds": 2.5,
+            "matched_fields": [
+                "technique_id",
+                "observable",
+                "synthetic_marker"
+            ],
+            "missing_fields": [],
+            "alert_id": "FS-ALERT-0001"
+        },
+        {
+            "event_id": "FS-EVT-0002",
+            "run_id": "FS-52f308121799",
+            "technique_id": "T1580",
+            "technique_name": "Cloud Infrastructure Discovery",
+            "tactic": "Discovery",
+            "target_asset": "Demo Application Server",
+            "status": "partial",
+            "detection_timestamp": "2026-12-20T18:52:10.113798+00:00",
+            "delay_seconds": 4.0,
+            "matched_fields": [
+                "technique_id",
+                "target_asset_id"
+            ],
+            "missing_fields": [
+                "observable",
+                "synthetic_marker"
+            ],
+            "alert_id": "FS-ALERT-0002"
+        },
+        {
+            "event_id": "FS-EVT-0003",
+            "run_id": "FS-52f308121799",
+            "technique_id": "T1098",
+            "technique_name": "Account Manipulation",
+            "tactic": "Privilege Escalation",
+            "target_asset": "DemoAdminRole",
+            "status": "detected",
+            "detection_timestamp": "2026-12-20T18:52:09.331853+00:00",
+            "delay_seconds": 3.2,
+            "matched_fields": [
+                "technique_id",
+                "observable",
+                "synthetic_marker"
+            ],
+            "missing_fields": [],
+            "alert_id": "FS-ALERT-0003"
+        },
+        {
+            "event_id": "FS-EVT-0004",
+            "run_id": "FS-52f308121799",
+            "technique_id": "T1537",
+            "technique_name": "Transfer Data to Cloud Account",
+            "tactic": "Exfiltration",
+            "target_asset": "demo-sensitive-data-bucket",
+            "status": "missed",
+            "detection_timestamp": null,
+            "delay_seconds": null,
+            "matched_fields": [],
+            "missing_fields": [
+                "no_matching_detection_rule"
+            ],
+            "alert_id": null
+        }
+    ],
+    "remediation": [
+        {
+            "priority": "HIGH",
+            "issue": "Public endpoint exposure",
+            "evidence": "Demo Public API",
+            "recommendation": "Review ingress restrictions, enforce authentication, and expose only services that require public access."
+        },
+        {
+            "priority": "CRITICAL",
+            "issue": "Wildcard IAM permissions",
+            "evidence": "DemoAdminRole",
+            "recommendation": "Replace wildcard permissions with narrowly scoped actions and resources using least privilege."
+        },
+        {
+            "priority": "HIGH",
+            "issue": "Cross-role trust relationship",
+            "evidence": "Synthetic CAN_ASSUME relationship",
+            "recommendation": "Restrict role trust relationships and validate trusted principals and required conditions."
+        },
+        {
+            "priority": "HIGH",
+            "issue": "Sensitive storage resource",
+            "evidence": "demo-sensitive-data-bucket",
+            "recommendation": "Enforce private access, encryption, least-privilege permissions and storage access monitoring."
+        },
+        {
+            "priority": "MEDIUM",
+            "issue": "Partial detection: T1580",
+            "evidence": "Cloud Infrastructure Discovery",
+            "recommendation": "Improve detection context and telemetry coverage to identify the complete synthetic event."
+        },
+        {
+            "priority": "HIGH",
+            "issue": "Missed detection: T1537",
+            "evidence": "Transfer Data to Cloud Account",
+            "recommendation": "Develop and validate a detection rule for the associated synthetic observable."
+        }
+    ],
+    "limitations": [
+        "The environment contains synthetic cloud assets only.",
+        "Detection correlation uses a simulated SIEM stub.",
+        "MTTD uses configured simulated delays, not measured production telemetry.",
+        "Risk scoring is an illustrative heuristic, not a probability of compromise.",
+        "No real cloud API calls, exploitation or network operations were performed."
+    ]
+}

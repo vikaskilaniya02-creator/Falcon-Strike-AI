@@ -1,0 +1,70 @@
+{
+  "plan_id": "FS-52f308121799",
+  "created_at": "2026-12-20T18:52:04.618262Z",
+  "environment": "Falcon Strike-AI Synthetic AWS Lab",
+  "source_lab_id": "000000000000",
+  "mode": "dry_run",
+  "path_asset_ids": [
+    "internet",
+    "public-api",
+    "app-instance",
+    "app-role",
+    "admin-role",
+    "demo-bucket"
+  ],
+  "actions": [
+    {
+      "action_id": "ACT-001",
+      "step": 1,
+      "technique_id": "T1526",
+      "technique_name": "Cloud Service Discovery",
+      "tactic": "Discovery",
+      "target_asset_id": "public-api",
+      "operation": "record_synthetic_observation",
+      "observables": [
+        "synthetic_cloud_inventory_event"
+      ],
+      "rationale": "Represent cloud service discovery."
+    },
+    {
+      "action_id": "ACT-002",
+      "step": 2,
+      "technique_id": "T1580",
+      "technique_name": "Cloud Infrastructure Discovery",
+      "tactic": "Discovery",
+      "target_asset_id": "app-instance",
+      "operation": "record_synthetic_observation",
+      "observables": [
+        "synthetic_infrastructure_event"
+      ],
+      "rationale": "Represent infrastructure discovery."
+    },
+    {
+      "action_id": "ACT-003",
+      "step": 3,
+      "technique_id": "T1098",
+      "technique_name": "Account Manipulation",
+      "tactic": "Privilege Escalation",
+      "target_asset_id": "admin-role",
+      "operation": "record_synthetic_observation",
+      "observables": [
+        "synthetic_role_transition_event"
+      ],
+      "rationale": "Represent a synthetic IAM role transition."
+    },
+    {
+      "action_id": "ACT-004",
+      "step": 4,
+      "technique_id": "T1537",
+      "technique_name": "Transfer Data to Cloud Account",
+      "tactic": "Exfiltration",
+      "target_asset_id": "demo-bucket",
+      "operation": "record_synthetic_observation",
+      "observables": [
+        "synthetic_transfer_marker_event"
+      ],
+      "rationale": "Represent a benign data-transfer marker."
+    }
+  ],
+  "safety_notice": "Planning only. No cloud APIs, network operations, commands or real resources are accessed."
+}
